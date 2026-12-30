@@ -1,7 +1,7 @@
 # Radio Cometa
 
 Arcade musicale 3D per telefono in verticale, fatto con **Godot 4.8** (GDScript).
-Rita ha perso la strada di casa e gira dentro un tubo con la sua radio volante. Schiva gli ostacoli, raccoglie note e suoni smarriti, e la musica si ricompone.
+Rita ha perso la strada di casa e gira nello spazio aperto con la sua radio volante, tra nuvole, pianeti e comete. Schiva gli ostacoli, raccoglie note e suoni smarriti, e la musica si ricompone.
 È un omaggio originale al rock argentino degli anni Settanta: personaggio, oggetti, musica e versi sono creati per questo gioco.
 
 ## Aprirlo su Windows
@@ -28,13 +28,29 @@ Dal menu, **Usa la tua canzone**: file MP3, OGG o WAV (Godot non legge gli M4A).
 Non finisce mai nel progetto, e `.gitignore` esclude comunque gli MP3 e la cartella `canzoni/`.
 Il gioco trova il battito da solo. I cambi di fase partono da una stima: tocca **Ascolta** e poi **Cambio qui** quando la canzone cambia.
 
+## Usare immagini e modelli propri
+
+Sostituisci il file tenendo lo stesso nome, poi torna in Godot: si aggiorna da solo.
+
+| File | Come deve essere |
+| --- | --- |
+| `immagini/pianeti/*.png` | mappa 2:1 (1024x512 basta), senza giunta tra lato destro e sinistro |
+| `immagini/nuvole/nuvola*.png` | sfondo trasparente, in scala di grigi: chiaro = luce, scuro = ombra. I colori li mette `viaggio.gd` |
+| `immagini/nuvole/velo*.png` | come sopra, quadrata e sfumata ai bordi |
+| `scene/cielo/*.tscn` | scene dei corpi celesti; un GLB si può mettere al posto di `Forma` solo se ha lo stesso shader |
+
+Le immagini attuali sono generate da `strumenti/crea_immagini.py`. Il progetto è pubblico: carica solo file che hai il diritto di condividere.
+
 ## Dove mettere le mani
 
 | Cosa | Dove |
 | --- | --- |
 | Velocità, durata, ostacoli, versi, oggetti | `script/fasi.gd` |
 | Regole, punti, comandi | `script/gioco.gd` |
-| Disegno del tubo in ogni fase | `shader/tunnel.gdshader` |
+| Le sei tappe del viaggio: colori, nuvole, corpi celesti, ordine delle costellazioni | `script/viaggio.gd` |
+| Forma delle costellazioni (punti e linee) | `script/costellazioni.gd` |
+| Movimento del cielo | `script/cielo.gd`, `shader/cielo.gdshader` |
+| Immagini di nuvole e pianeti | `immagini/` |
 | Nave, ostacoli, oggetti (modificabili nell'editor) | `scene/` |
 | Menu e pannelli | `scene/interfaccia.tscn`, `font/tema.tres` |
 | Tracce per strumento (`fase1_1.ogg` = fase 1, basso) | `audio/tracce/` |

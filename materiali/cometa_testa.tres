@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shader/bagliore.gdshader" id="1_02w46"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_02w46")
+shader_parameter/tinta = Vector3(1, 0.9529412, 0.8627451)
+shader_parameter/forza = 1.0
+shader_parameter/nucleo = 0.12
+shader_parameter/coda = 0.0

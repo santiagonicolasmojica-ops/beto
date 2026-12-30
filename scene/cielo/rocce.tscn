@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/roccia_lontana.tres" id="1_5taox"]
+[ext_resource type="ArrayMesh" path="res://modelli/roccia.res" id="2_tcm16"]
+
+[node name="Rocce" type="Node3D" unique_id=528051561]
+
+[node name="Roccia1" type="MeshInstance3D" parent="." unique_id=1186681105]
+transform = Transform3D(0.24272129, -0.08886714, -0.09293666, 0.10588865, 0.025503088, 0.25216147, -0.072953306, -0.25865117, 0.056794293, 0.19448325, 0.51963365, 1.538251)
+material_override = ExtResource("1_5taox")
+cast_shadow = 0
+mesh = ExtResource("2_tcm16")
+
+[node name="Roccia2" type="MeshInstance3D" parent="." unique_id=505943263]
+transform = Transform3D(0.11134743, 0.02667294, -0.075993404, -0.058168292, -0.06304884, -0.107359156, -0.055703625, 0.11915576, -0.03979583, 1.1275518, 0.1118807, 0.77131075)
+material_override = ExtResource("1_5taox")
+cast_shadow = 0
+mesh = ExtResource("2_tcm16")
+
+[node name="Roccia3" type="MeshInstance3D" parent="." unique_id=79849038]
+transform = Transform3D(-0.17442465, -0.18461876, -0.058275715, -0.026126059, -0.055275097, 0.25331047, -0.19182691, 0.17539863, 0.018489148, -0.8539601, 0.16191363, 0.94659436)
+material_override = ExtResource("1_5taox")
+cast_shadow = 0
+mesh = ExtResource("2_tcm16")
+
+[node name="Roccia4" type="MeshInstance3D" parent="." unique_id=841080222]
+transform = Transform3D(0.0016742133, 0.07768183, 0.033494066, 0.06328699, -0.023380045, 0.051061258, 0.056134444, 0.024042228, -0.05856635, 1.3207747, -0.44706428, 0.5933594)
+material_override = ExtResource("1_5taox")
+cast_shadow = 0
+mesh = ExtResource("2_tcm16")
+
+[node name="Roccia5" type="MeshInstance3D" parent="." unique_id=1056628847]
+transform = Transform3D(0.042075567, -0.22873549, 0.0010431799, -0.0012285769, -0.0012866567, -0.2325687, 0.22873455, 0.042068828, -0.001441063, -0.41832677, 0.57093984, -1.0596533)
+material_override = ExtResource("1_5taox")
+cast_shadow = 0
+mesh = ExtResource("2_tcm16")
+
+[node name="Roccia6" type="MeshInstance3D" parent="." unique_id=656432246]
+transform = Transform3D(0.24784245, -0.01053663, -0.101297185, -0.067752525, -0.21604052, -0.14329726, -0.076037735, 0.15815653, -0.20249146, 0.9673457, -0.017993985, 0.9008536)
+material_override = ExtResource("1_5taox")
+cast_shadow = 0
+mesh = ExtResource("2_tcm16")
+
+[node name="Roccia7" type="MeshInstance3D" parent="." unique_id=779462389]
+transform = Transform3D(0.25644863, 0.08283745, 0.0066217724, 0.008401747, -0.004474445, -0.26940897, -0.082675874, 0.25649512, -0.006838284, -0.9146443, 0.17812975, -1.0579481)
+material_override = ExtResource("1_5taox")
+cast_shadow = 0
+mesh = ExtResource("2_tcm16")

@@ -63,7 +63,7 @@ autowrap_mode = 3
 [node name="Come1" type="Label" parent="Menu/Carta/Colonna" unique_id=822622202]
 layout_mode = 2
 theme_type_variation = &"Forte"
-text = "Trascina a destra o a sinistra per girare nel tubo."
+text = "Trascina a destra o a sinistra per girare attorno al centro."
 autowrap_mode = 3
 
 [node name="Come2" type="Label" parent="Menu/Carta/Colonna" unique_id=1520910179]
@@ -275,7 +275,7 @@ theme_override_constants/separation = 10
 
 [node name="Spiega" type="Label" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=1081293353]
 layout_mode = 2
-text = "Il tubo cambia nei punti qui sotto. Per ora sono una stima: ascolta e tocca Cambio qui quando la canzone cambia."
+text = "Il viaggio cambia tappa nei punti qui sotto. Per ora sono una stima: ascolta e tocca Cambio qui quando la canzone cambia."
 autowrap_mode = 3
 
 [node name="Riga" type="HBoxContainer" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=1560967963]

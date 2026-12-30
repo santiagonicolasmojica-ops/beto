@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/gigante.tres" id="1_r65oo"]
+[ext_resource type="Material" path="res://materiali/alone_gigante.tres" id="2_1oqkj"]
+[ext_resource type="Material" path="res://materiali/anelli_gigante.tres" id="3_h7vgs"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_mjisi"]
+radius = 1.0
+height = 2.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="QuadMesh" id="QuadMesh_8ifed"]
+size = Vector2(3.4, 3.4)
+
+[sub_resource type="QuadMesh" id="QuadMesh_spmia"]
+size = Vector2(4.6, 4.6)
+
+[node name="Gigante" type="Node3D" unique_id=1011416198]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=795783251]
+material_override = ExtResource("1_r65oo")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_mjisi")
+
+[node name="Alone" type="MeshInstance3D" parent="." unique_id=67232826]
+material_override = ExtResource("2_1oqkj")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_8ifed")
+
+[node name="Anelli" type="MeshInstance3D" parent="." unique_id=967479061]
+transform = Transform3D(0.9393727, -0.3428978, 0, 0.10812335, 0.29620522, 0.9489846, -0.32540473, -0.8914503, 0.31532237, 0, 0, 0)
+material_override = ExtResource("3_h7vgs")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_spmia")

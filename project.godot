@@ -3,7 +3,7 @@ config_version=5
 [application]
 config/name="Radio Cometa"
 config/description="Arcade musicale 3D per telefono in verticale."
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://scene/principale.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/quit_on_go_back=false
@@ -25,6 +25,20 @@ window/handheld/orientation=1
 
 [input_devices]
 pointing/emulate_touch_from_mouse=true
+
+[shader_globals]
+colore={
+"type": "float",
+"value": 1.0
+}
+foschia={
+"type": "vec3",
+"value": Vector3(0.1, 0.1, 0.2)
+}
+lampo={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

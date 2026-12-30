@@ -1,6 +1,6 @@
 class_name Gioco
 extends Node
-## Le regole: ritmo, comandi, urti, punti, oggetti. Ogni cosa nel tubo ha
+## Le regole: ritmo, comandi, urti, punti, oggetti. Ogni cosa in volo ha
 ## un angolo `a` e un avanzamento `p`: 0 = nasce al centro, 1 = arriva alla nave.
 
 enum Modo { MENU, GIOCO, PAUSA, FINE }
@@ -80,6 +80,17 @@ static func durata_fase(i: int) -> float:
 	return f.battute * f.passi * 60.0 / f.bpm / f.battito
 
 
+## A che punto e' la fase in corso, 0..1. Nel menu resta all'inizio del viaggio.
+func progresso() -> float:
+	if modo == Modo.MENU:
+		return 0.15
+	if con_canzone:
+		var t: float = canzone.tratti[giro].t
+		var fine: float = canzone.tratti[giro + 1].t if giro + 1 < canzone.tratti.size() else canzone.durata
+		return clampf((musica.ora - t) / maxf(1.0, fine - t), 0.0, 1.0)
+	return clampf(musica.ora / durata_fase(fase), 0.0, 1.0)
+
+
 func velocita_fase(i: int) -> float:
 	return Fasi.ELENCO[i].velocita * minf(Fasi.VELOCITA_MASSIMA, 1.0 + giro * Fasi.ACCELERAZIONE)
 
@@ -120,6 +131,7 @@ func comincia(da_fase := 0, solo_prova := false, usa_canzone := false) -> void:
 		musica.suona_canzone(canzone.audio)
 	else:
 		musica.suona_fase(fase, velocita_fase(fase))
+	mondo.cielo.ricomincia(fase, true)
 	modo = Modo.GIOCO
 	interfaccia.aggiorna()
 
@@ -147,6 +159,7 @@ func torna_al_menu() -> void:
 	mondo.svuota()
 	cose.clear(); _onde.clear(); scritte.clear()
 	fase = 0; fase_prima = 0; cambio = 1.0; scossa = 0.0
+	mondo.cielo.ricomincia(0)
 	modo = Modo.MENU
 	interfaccia.aggiorna()
 
@@ -258,6 +271,7 @@ func _cambia_fase(nuova: int) -> void:
 	fase_prima = fase
 	fase = nuova
 	cambio = 0.0
+	mondo.cielo.cambia(nuova)
 	_passo = 0
 	titolo_t = 2.6 if con_canzone else 6.0
 	vite = mini(4, vite + 1)

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/cielo.gd" id="1_vbttn"]
+[ext_resource type="Material" path="res://materiali/cielo.tres" id="2_onp76"]
+[ext_resource type="Material" path="res://materiali/stelle_lontane.tres" id="3_e3do4"]
+[ext_resource type="Material" path="res://materiali/stelle.tres" id="4_1r8n8"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_arm8v"]
+size = Vector2(1000, 1000)
+
+[node name="Cielo" type="Node3D" unique_id=964028631]
+script = ExtResource("1_vbttn")
+
+[node name="Fondo" type="MeshInstance3D" parent="." unique_id=366866508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -195)
+material_override = ExtResource("2_onp76")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_arm8v")
+
+[node name="StelleLontane" type="MeshInstance3D" parent="." unique_id=1771647829]
+material_override = ExtResource("3_e3do4")
+cast_shadow = 0
+
+[node name="StelleVicine" type="MeshInstance3D" parent="." unique_id=293647721]
+material_override = ExtResource("4_1r8n8")
+cast_shadow = 0
+custom_aabb = AABB(-30, -30, -190, 60, 60, 400)
+
+[node name="Costellazioni" type="Node3D" parent="." unique_id=9394490]
+
+[node name="Grandi" type="Node3D" parent="." unique_id=1666887284]
+
+[node name="Corpi" type="Node3D" parent="." unique_id=1633385895]
+
+[node name="Nuvole" type="Node3D" parent="." unique_id=919682996]

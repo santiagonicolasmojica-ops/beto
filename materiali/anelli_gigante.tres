@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shader/anelli.gdshader" id="1_b670a"]
+[ext_resource type="Texture2D" path="res://immagini/rumore.png" id="2_p68bw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_b670a")
+shader_parameter/rumore = ExtResource("2_p68bw")
+shader_parameter/tinta = Vector3(0.9529412, 0.827451, 0.6431373)

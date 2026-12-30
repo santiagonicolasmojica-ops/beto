@@ -1,13 +1,12 @@
 class_name Mondo
 extends Node3D
-## Quello che si vede: tubo, stelle, nave, oggetti. Le regole stanno in gioco.gd.
+## Quello che si vede: nave, ostacoli, oggetti. Il cielo sta in cielo.gd. Le regole stanno in gioco.gd.
 
-const RAGGIO := 4.2           # distanza della nave dal centro del tubo
+const RAGGIO := 4.2           # distanza della nave dal centro
 const Z_NAVE := -12.0
 const Z_LONTANO := -105.0
 const INCHIOSTRO := Color("1b1420")
 const CREMA := Color("fff3dc")
-const CIELI: Array[Color] = [Color("f4d9c0"), Color("9fc9c6"), Color("e2b58c"), Color("efe0c4"), Color("c9d3cf"), Color("f1e6da")]
 
 const OSTACOLI: Array[PackedScene] = [
 	preload("res://scene/ostacoli/aquilone.tscn"), preload("res://scene/ostacoli/asteroide.tscn"),
@@ -19,13 +18,6 @@ const OGGETTI: Array[PackedScene] = [
 	preload("res://scene/oggetti/mate.tscn")]
 const NOTA := preload("res://scene/oggetti/nota.tscn")
 const SMARRITO := preload("res://scene/oggetti/suono_smarrito.tscn")
-const DECORI: Array[Array] = [
-	[preload("res://scene/decorazioni/casa.tscn")],
-	[preload("res://scene/decorazioni/pianeta.tscn"), preload("res://scene/decorazioni/pianeta_anelli.tscn")],
-	[preload("res://scene/decorazioni/punta.tscn")],
-	[preload("res://scene/decorazioni/ciambella.tscn")],
-	[preload("res://scene/decorazioni/finestra.tscn")],
-	[preload("res://scene/decorazioni/casa.tscn")]]
 
 @onready var camera: Camera3D = $Camera
 @onready var nave: Node3D = $Nave
@@ -36,9 +28,7 @@ const DECORI: Array[Array] = [
 @onready var sciarpa: Node3D = $Nave/Corpo/Sciarpa
 @onready var cupola: Node3D = $Cupola
 @onready var anello_battito: Node3D = $Battito
-@onready var tubo: ShaderMaterial = $Tubo.material_override
-@onready var stelle: ShaderMaterial = $Stelle.material_override
-@onready var fondo: StandardMaterial3D = $Fondo.material_override
+@onready var cielo: Cielo = $Cielo
 @onready var spazio: Node3D = $Oggetti
 @onready var onda_intera: Mesh = preload("res://modelli/onda_intera.res")
 @onready var onda_corta: Mesh = preload("res://modelli/onda_corta.res")
@@ -46,18 +36,11 @@ const DECORI: Array[Array] = [
 var corsa := 0.0
 var tempo := 0.0
 var _corsa_prima := 0.0
-var _decori: Array[Node3D] = []
 var _scintille: Array[Dictionary] = []
 var _prossima := 0
 
 
 func _ready() -> void:
-	for i in 11:
-		var d := Node3D.new()
-		$Decorazioni.add_child(d)
-		d.position.z = -138.0 + i * 12.6
-		_decori.append(d)
-		_vesti(d, 0)
 	var forma := BoxMesh.new()
 	forma.size = Vector3(0.18, 0.18, 0.18)
 	for i in 70:
@@ -71,7 +54,7 @@ func _ready() -> void:
 	_inquadra()
 
 
-## Il tubo deve stare sempre dentro la larghezza dello schermo.
+## Il cerchio della nave deve stare sempre dentro la larghezza dello schermo.
 func _inquadra() -> void:
 	var s := get_viewport().get_visible_rect().size
 	var aspetto := s.x / s.y
@@ -158,26 +141,10 @@ func disegna(s: Gioco, delta: float) -> void:
 	var menu := s.modo == Gioco.Modo.MENU
 	var dal_battito := fmod(tempo, 0.7) if menu else maxf(0.0, s.musica.ora - s.battito_t) / s.musica.velocita
 	var colpo := exp(-dal_battito * 6.0)
-	tubo.set_shader_parameter("fase_prima", float(s.fase_prima))
-	tubo.set_shader_parameter("fase", float(s.fase))
-	tubo.set_shader_parameter("cambio", s.cambio)
-	tubo.set_shader_parameter("corsa", fmod(corsa * 0.45, 13800.0))
-	tubo.set_shader_parameter("tempo", tempo)
-	tubo.set_shader_parameter("battito", colpo)
-	tubo.set_shader_parameter("colore", 0.9 if menu else clampf(0.15 + s.segnale * 1.1, 0.15, 1.0))
-	stelle.set_shader_parameter("corsa", fmod(corsa, 14000.0))
-	stelle.set_shader_parameter("scia", 1.2 if menu else 2.6)
-	fondo.albedo_color = CIELI[s.fase if s.cambio > 0.12 else s.fase_prima]
-
-	var passo := minf(corsa - _corsa_prima, 20.0) * 0.8
+	var passo := clampf(corsa - _corsa_prima, 0.0, 20.0)
 	_corsa_prima = corsa
-	for d in _decori:
-		d.position.z += passo
-		if d.position.z > 2.0:
-			d.position.z -= 138.0
-			_vesti(d, s.fase)
-		if d.has_meta("giro"):
-			d.get_child(-1).rotation.y += delta * float(d.get_meta("giro"))
+	cielo.aggiorna(delta, passo, s.progresso(), sin(PI * s.cambio) if s.cambio < 1.0 else 0.0, colpo, s.battito_t,
+		0.95 if menu else clampf(0.15 + s.segnale * 1.1, 0.15, 1.0), camera.rotation.z)
 	for f in _scintille:
 		if f.vita > 0.0:
 			f.vita -= delta
@@ -218,15 +185,3 @@ func disegna(s: Gioco, delta: float) -> void:
 		f.scale = Vector3(1, l, 1)
 		f.position.z = 0.35 + l * 0.5
 
-
-func _vesti(d: Node3D, fase: int) -> void:
-	for c in d.get_children():
-		d.remove_child(c)
-		c.queue_free()
-	var a := randf() * TAU
-	var r := randf_range(8.0, 10.5)
-	d.position = Vector3(sin(a) * r, -cos(a) * r, d.position.z)
-	d.rotation.z = a
-	d.scale = Vector3.ONE * randf_range(0.8, 1.7)
-	d.add_child((DECORI[fase].pick_random() as PackedScene).instantiate())
-	d.set_meta("giro", randf_range(-0.5, 0.5) if fase in [1, 2, 3] else 0.0)

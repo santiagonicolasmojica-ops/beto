@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shader/pianeta.gdshader" id="1_4qiql"]
+[ext_resource type="Texture2D" path="res://immagini/pianeti/tempesta.png" id="2_delt2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4qiql")
+shader_parameter/superficie = ExtResource("2_delt2")
+shader_parameter/aria = Vector3(0.7, 0.4227451, 0.2909804)
+shader_parameter/ombra = null
+shader_parameter/verso_luce = null
+shader_parameter/dissolvi = null

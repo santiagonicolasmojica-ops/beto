@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/sogno.tres" id="1_e8wcd"]
+[ext_resource type="Material" path="res://materiali/alone_sogno.tres" id="2_7jsg0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1lct0"]
+radius = 1.0
+height = 2.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="QuadMesh" id="QuadMesh_7628b"]
+size = Vector2(3.4, 3.4)
+
+[node name="Sogno" type="Node3D" unique_id=943525759]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=1063691600]
+material_override = ExtResource("1_e8wcd")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_1lct0")
+
+[node name="Alone" type="MeshInstance3D" parent="." unique_id=98975794]
+material_override = ExtResource("2_7jsg0")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_7628b")

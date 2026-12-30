@@ -1,7 +1,20 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shader/cielo.gdshader" id="1_jw70i"]
+[ext_resource type="Texture2D" path="res://immagini/rumore.png" id="2_3x5kb"]
 
 [resource]
-cull_mode = 2
-shading_mode = 0
-specular_mode = 2
-albedo_color = Color(0.95686275, 0.8509804, 0.7529412, 1)
+render_priority = 0
+shader = ExtResource("1_jw70i")
+shader_parameter/rumore = ExtResource("2_3x5kb")
+shader_parameter/centro = null
+shader_parameter/medio = null
+shader_parameter/bordo = null
+shader_parameter/nebula_a = null
+shader_parameter/nebula_b = null
+shader_parameter/nebula = null
+shader_parameter/orizzonte = null
+shader_parameter/onde = null
+shader_parameter/corsa = null
+shader_parameter/tempo = null
+shader_parameter/buio = null

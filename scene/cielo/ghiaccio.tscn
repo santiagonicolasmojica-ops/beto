@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/ghiaccio.tres" id="1_6ksvh"]
+[ext_resource type="Material" path="res://materiali/alone_ghiaccio.tres" id="2_k34ts"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_2dy01"]
+radius = 1.0
+height = 2.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="QuadMesh" id="QuadMesh_oloqp"]
+size = Vector2(3.4, 3.4)
+
+[node name="Ghiaccio" type="Node3D" unique_id=652002636]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=1860887071]
+material_override = ExtResource("1_6ksvh")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_2dy01")
+
+[node name="Alone" type="MeshInstance3D" parent="." unique_id=171918288]
+material_override = ExtResource("2_k34ts")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_oloqp")

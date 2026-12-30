@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/luna.tres" id="1_pu7ug"]
+[ext_resource type="Material" path="res://materiali/alone_luna.tres" id="2_co1q4"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ltfok"]
+radius = 1.0
+height = 2.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="QuadMesh" id="QuadMesh_npxf5"]
+size = Vector2(3.4, 3.4)
+
+[node name="Luna" type="Node3D" unique_id=2071327316]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=1594757029]
+material_override = ExtResource("1_pu7ug")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_ltfok")
+
+[node name="Alone" type="MeshInstance3D" parent="." unique_id=921980796]
+material_override = ExtResource("2_co1q4")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_npxf5")

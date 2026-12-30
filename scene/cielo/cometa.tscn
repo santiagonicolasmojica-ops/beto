@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/cometa_testa.tres" id="1_l21hx"]
+[ext_resource type="Material" path="res://materiali/cometa_coda.tres" id="2_jk2fl"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_b4dgb"]
+size = Vector2(2.4, 2.4)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qnyne"]
+size = Vector2(11, 2.4)
+
+[node name="Cometa" type="Node3D" unique_id=86059978]
+
+[node name="Testa" type="MeshInstance3D" parent="." unique_id=49953689]
+material_override = ExtResource("1_l21hx")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_b4dgb")
+
+[node name="Coda" type="MeshInstance3D" parent="." unique_id=1989513507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 0)
+material_override = ExtResource("2_jk2fl")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qnyne")

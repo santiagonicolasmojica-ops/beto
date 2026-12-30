@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shader/bagliore.gdshader" id="1_geio3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_geio3")
+shader_parameter/tinta = Vector3(1, 0.77254903, 0.56078434)
+shader_parameter/forza = 0.75
+shader_parameter/nucleo = 0.0
+shader_parameter/coda = 1.0

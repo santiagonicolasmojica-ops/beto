@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shader/pianeta.gdshader" id="1_38wcx"]
+[ext_resource type="Texture2D" path="res://immagini/pianeti/sogno.png" id="2_4j4cf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_38wcx")
+shader_parameter/superficie = ExtResource("2_4j4cf")
+shader_parameter/aria = Vector3(0.7, 0.48313725, 0.54901963)
+shader_parameter/ombra = null
+shader_parameter/verso_luce = null
+shader_parameter/dissolvi = null

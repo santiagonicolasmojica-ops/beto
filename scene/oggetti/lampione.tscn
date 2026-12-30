@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/inchiostro.tres" id="1_7tij0"]
+[ext_resource type="Material" path="res://materiali/luce.tres" id="2_6pixj"]
+[ext_resource type="Material" path="res://materiali/bolla.tres" id="3_i2edy"]
+[ext_resource type="Material" path="res://materiali/lilla_piatto.tres" id="4_5iv72"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fxi80"]
+top_radius = 0.06
+bottom_radius = 0.1
+height = 1.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_62t7t"]
+top_radius = 0.3
+bottom_radius = 0.36
+height = 0.14
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_2a3e2"]
+radius = 0.36
+height = 0.72
+radial_segments = 16
+rings = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y6nr5"]
+top_radius = 0.0
+bottom_radius = 0.42
+height = 0.28
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_g6o86"]
+radius = 1.25
+height = 2.5
+radial_segments = 20
+rings = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_scimo"]
+inner_radius = 1.25
+outer_radius = 1.39
+rings = 40
+ring_segments = 8
+
+[node name="Lampione" type="Node3D" unique_id=1573450531]
+
+[node name="Forma" type="Node3D" parent="." unique_id=966008853]
+
+[node name="Palo" type="MeshInstance3D" parent="Forma" unique_id=865558097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+material_override = ExtResource("1_7tij0")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_fxi80")
+
+[node name="Base" type="MeshInstance3D" parent="Forma" unique_id=833350919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+material_override = ExtResource("1_7tij0")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_62t7t")
+
+[node name="Luce" type="MeshInstance3D" parent="Forma" unique_id=2021721330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("2_6pixj")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_2a3e2")
+
+[node name="Cappello" type="MeshInstance3D" parent="Forma" unique_id=1198664605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+material_override = ExtResource("1_7tij0")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_y6nr5")
+
+[node name="Bolla" type="MeshInstance3D" parent="." unique_id=2033991294]
+material_override = ExtResource("3_i2edy")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_g6o86")
+
+[node name="Alone" type="MeshInstance3D" parent="." unique_id=665818597]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("4_5iv72")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_scimo")

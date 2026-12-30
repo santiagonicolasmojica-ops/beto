@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/ombrello.tres" id="1_ref4j"]
+[ext_resource type="ArrayMesh" path="res://modelli/telo.res" id="2_ii8ox"]
+[ext_resource type="Material" path="res://materiali/bordo.tres" id="3_i3ivm"]
+[ext_resource type="Material" path="res://materiali/crema_piatta.tres" id="4_mqarg"]
+[ext_resource type="Material" path="res://materiali/oro_piatto.tres" id="5_8wiyf"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ifs2k"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 1.5
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_mbyf1"]
+radius = 0.13
+height = 0.26
+radial_segments = 16
+rings = 10
+
+[node name="Ombrello" type="Node3D" unique_id=1073132343]
+
+[node name="Telo" type="MeshInstance3D" parent="." unique_id=166696537]
+material_override = ExtResource("1_ref4j")
+cast_shadow = 0
+mesh = ExtResource("2_ii8ox")
+
+[node name="Bordo" type="MeshInstance3D" parent="." unique_id=442025188]
+transform = Transform3D(1.09, 0, 0, 0, 1.09, 0, 0, 0, 1.09, 0, -0.03, 0)
+material_override = ExtResource("3_i3ivm")
+cast_shadow = 0
+mesh = ExtResource("2_ii8ox")
+
+[node name="Manico" type="MeshInstance3D" parent="." unique_id=1919856893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+material_override = ExtResource("4_mqarg")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ifs2k")
+
+[node name="Punta" type="MeshInstance3D" parent="." unique_id=1770390367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+material_override = ExtResource("5_8wiyf")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_mbyf1")

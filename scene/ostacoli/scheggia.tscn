@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/scheggia.tres" id="1_ap7lc"]
+[ext_resource type="ArrayMesh" path="res://modelli/punta.res" id="2_bvaya"]
+[ext_resource type="Material" path="res://materiali/bordo.tres" id="3_7ipga"]
+
+[node name="Scheggia" type="Node3D" unique_id=1527056613]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=1214684896]
+material_override = ExtResource("1_ap7lc")
+cast_shadow = 0
+mesh = ExtResource("2_bvaya")
+
+[node name="Bordo" type="MeshInstance3D" parent="." unique_id=1297823747]
+transform = Transform3D(1.14, 0, 0, 0, 1.14, 0, 0, 0, 1.14, 0, 0, 0)
+material_override = ExtResource("3_7ipga")
+cast_shadow = 0
+mesh = ExtResource("2_bvaya")

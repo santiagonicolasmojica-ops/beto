@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/malva.tres" id="1_53ixd"]
+[ext_resource type="Material" path="res://materiali/anelli.tres" id="2_wptei"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_bksi4"]
+inner_radius = 0.68
+outer_radius = 1.32
+rings = 28
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_klp1a"]
+radius = 0.45
+height = 0.9
+radial_segments = 16
+rings = 10
+
+[node name="Ciambella" type="Node3D" unique_id=1076791064]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=506460874]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("1_53ixd")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_bksi4")
+
+[node name="Centro" type="MeshInstance3D" parent="." unique_id=1880262047]
+material_override = ExtResource("2_wptei")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_klp1a")

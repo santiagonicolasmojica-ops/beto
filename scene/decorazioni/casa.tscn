@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/muro.tres" id="1_4h0qr"]
+[ext_resource type="Material" path="res://materiali/tetto.tres" id="2_cleog"]
+[ext_resource type="Material" path="res://materiali/oro_piatto.tres" id="3_q0ipy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_dx7as"]
+size = Vector3(1.4, 1.8, 1.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3lnpd"]
+top_radius = 0.0
+bottom_radius = 1.15
+height = 1.15
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_xwcms"]
+size = Vector3(0.4, 0.5, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hvtmo"]
+size = Vector3(0.4, 0.5, 0.05)
+
+[node name="Casa" type="Node3D" unique_id=498205006]
+
+[node name="Muro" type="MeshInstance3D" parent="." unique_id=1813279078]
+material_override = ExtResource("1_4h0qr")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_dx7as")
+
+[node name="Tetto" type="MeshInstance3D" parent="." unique_id=950525326]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 1.4, 0)
+material_override = ExtResource("2_cleog")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_3lnpd")
+
+[node name="Finestra1" type="MeshInstance3D" parent="." unique_id=1269030397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.1, 0.72)
+material_override = ExtResource("3_q0ipy")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_xwcms")
+
+[node name="Finestra2" type="MeshInstance3D" parent="." unique_id=106862955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.1, 0.72)
+material_override = ExtResource("3_q0ipy")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_hvtmo")

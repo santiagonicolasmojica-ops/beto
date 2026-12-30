@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/inchiostro_piatto.tres" id="1_j7xii"]
+[ext_resource type="Material" path="res://materiali/crema_piatta.tres" id="2_gvkgx"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_h6vwg"]
+top_radius = 1.16
+bottom_radius = 1.16
+height = 0.2
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a6e2p"]
+top_radius = 1.02
+bottom_radius = 1.02
+height = 0.24
+radial_segments = 24
+rings = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_vvpup"]
+size = Vector2(1.42, 1.42)
+
+[sub_resource type="TorusMesh" id="TorusMesh_pm7et"]
+inner_radius = 1.23
+outer_radius = 1.37
+rings = 40
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="TorusMesh_cq2uy"]
+inner_radius = 1.54
+outer_radius = 1.7
+rings = 40
+ring_segments = 8
+
+[node name="SuonoSmarrito" type="Node3D" unique_id=419005891]
+
+[node name="Bordo" type="MeshInstance3D" parent="." unique_id=274880150]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("1_j7xii")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_h6vwg")
+
+[node name="Fondo" type="MeshInstance3D" parent="." unique_id=1098612411]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("2_gvkgx")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_a6e2p")
+
+[node name="Faccia" type="MeshInstance3D" parent="." unique_id=314322986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.14)
+material_override = ExtResource("2_gvkgx")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vvpup")
+
+[node name="Alone1" type="MeshInstance3D" parent="." unique_id=1659284063]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("2_gvkgx")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_pm7et")
+
+[node name="Alone2" type="MeshInstance3D" parent="." unique_id=519717371]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("2_gvkgx")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_cq2uy")

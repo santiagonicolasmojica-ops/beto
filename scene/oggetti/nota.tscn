@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/inchiostro_piatto.tres" id="1_cbje6"]
+[ext_resource type="Material" path="res://materiali/oro_piatto.tres" id="2_x523j"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0w4pu"]
+top_radius = 1.16
+bottom_radius = 1.16
+height = 0.22
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n8ik7"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.3
+radial_segments = 24
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_rf5cp"]
+radius = 0.27
+height = 0.54
+radial_segments = 10
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_am1f7"]
+size = Vector3(0.16, 0.95, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m8glv"]
+size = Vector3(0.5, 0.18, 0.14)
+
+[node name="Nota" type="Node3D" unique_id=2051588315]
+
+[node name="Bordo" type="MeshInstance3D" parent="." unique_id=1580921222]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("1_cbje6")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_0w4pu")
+
+[node name="Moneta" type="MeshInstance3D" parent="." unique_id=1929642407]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("2_x523j")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_n8ik7")
+
+[node name="Testa" type="MeshInstance3D" parent="." unique_id=1508672376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, -0.4, 0.2)
+material_override = ExtResource("1_cbje6")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_rf5cp")
+
+[node name="Gambo" type="MeshInstance3D" parent="." unique_id=1545812001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.05, 0.2)
+material_override = ExtResource("1_cbje6")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_am1f7")
+
+[node name="Coda" type="MeshInstance3D" parent="." unique_id=520168294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.45, 0.2)
+material_override = ExtResource("1_cbje6")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_m8glv")

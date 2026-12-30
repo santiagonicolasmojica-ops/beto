@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/inchiostro.tres" id="1_3wyrw"]
+[ext_resource type="Material" path="res://materiali/rosso.tres" id="2_ietx6"]
+[ext_resource type="Material" path="res://materiali/crema_piatta.tres" id="3_wbqvl"]
+[ext_resource type="Material" path="res://materiali/bolla.tres" id="4_pnryw"]
+[ext_resource type="Material" path="res://materiali/lilla_piatto.tres" id="5_loek6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wpa0m"]
+size = Vector3(0.32, 1.05, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uqo3t"]
+size = Vector3(0.32, 1.05, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f2ng6"]
+size = Vector3(0.14, 0.98, 0.74)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b7g30"]
+size = Vector3(0.14, 0.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b5xi4"]
+size = Vector3(0.14, 0.98, 0.74)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d2b2f"]
+size = Vector3(0.14, 0.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qpnxy"]
+size = Vector3(0.14, 0.98, 0.74)
+
+[sub_resource type="SphereMesh" id="SphereMesh_3xfks"]
+radius = 1.25
+height = 2.5
+radial_segments = 20
+rings = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_13kh3"]
+inner_radius = 1.25
+outer_radius = 1.39
+rings = 40
+ring_segments = 8
+
+[node name="Bandoneon" type="Node3D" unique_id=1245461385]
+
+[node name="Forma" type="Node3D" parent="." unique_id=1455294605]
+
+[node name="CassaSinistra" type="MeshInstance3D" parent="Forma" unique_id=1014231364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0, 0)
+material_override = ExtResource("1_3wyrw")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wpa0m")
+
+[node name="CassaDestra" type="MeshInstance3D" parent="Forma" unique_id=924344206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0, 0)
+material_override = ExtResource("1_3wyrw")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_uqo3t")
+
+[node name="Mantice1" type="MeshInstance3D" parent="Forma" unique_id=1695885312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0, 0)
+material_override = ExtResource("2_ietx6")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_f2ng6")
+
+[node name="Mantice2" type="MeshInstance3D" parent="Forma" unique_id=1297738499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0, 0)
+material_override = ExtResource("3_wbqvl")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_b7g30")
+
+[node name="Mantice3" type="MeshInstance3D" parent="Forma" unique_id=143599065]
+material_override = ExtResource("2_ietx6")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_b5xi4")
+
+[node name="Mantice4" type="MeshInstance3D" parent="Forma" unique_id=342134216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0, 0)
+material_override = ExtResource("3_wbqvl")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_d2b2f")
+
+[node name="Mantice5" type="MeshInstance3D" parent="Forma" unique_id=415596236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0, 0)
+material_override = ExtResource("2_ietx6")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_qpnxy")
+
+[node name="Bolla" type="MeshInstance3D" parent="." unique_id=2063467977]
+material_override = ExtResource("4_pnryw")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_3xfks")
+
+[node name="Alone" type="MeshInstance3D" parent="." unique_id=809876930]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("5_loek6")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_13kh3")

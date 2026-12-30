@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/nodo.tres" id="1_lbvg8"]
+[ext_resource type="ArrayMesh" path="res://modelli/nodo.res" id="2_wpifw"]
+[ext_resource type="Material" path="res://materiali/bordo.tres" id="3_ihobl"]
+[ext_resource type="ArrayMesh" path="res://modelli/nodo_bordo.res" id="4_61aci"]
+
+[node name="Nodo" type="Node3D" unique_id=1990851971]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=59222130]
+material_override = ExtResource("1_lbvg8")
+cast_shadow = 0
+mesh = ExtResource("2_wpifw")
+
+[node name="Bordo" type="MeshInstance3D" parent="." unique_id=1295559867]
+material_override = ExtResource("3_ihobl")
+cast_shadow = 0
+mesh = ExtResource("4_61aci")

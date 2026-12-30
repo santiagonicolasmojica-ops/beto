@@ -1,0 +1,77 @@
+[gd_resource type="AudioBusLayout" format=3]
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_ln5bn"]
+cutoff_hz = 18000.0
+
+[sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_iunu1"]
+ceiling_db = -1.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_iunu1"]
+cutoff_hz = 18000.0
+
+[sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_10usl"]
+ceiling_db = -1.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_10usl"]
+cutoff_hz = 18000.0
+
+[sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_eh577"]
+ceiling_db = -1.0
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_63isl"]
+threshold = -16.0
+ratio = 3.0
+attack_us = 8000.0
+release_ms = 200.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_lwj0s"]
+cutoff_hz = 2600.0
+
+[sub_resource type="AudioEffectHighPassFilter" id="AudioEffectHighPassFilter_lf43j"]
+cutoff_hz = 260.0
+
+[sub_resource type="AudioEffectDelay" id="AudioEffectDelay_tkika"]
+tap1_delay_ms = 360.0
+tap1_level_db = -14.0
+tap2_delay_ms = 720.0
+tap2_level_db = -22.0
+
+[resource]
+bus/0/effect/0/effect = SubResource("AudioEffectLowPassFilter_ln5bn")
+bus/0/effect/0/enabled = true
+bus/0/effect/1/effect = SubResource("AudioEffectHardLimiter_iunu1")
+bus/0/effect/1/enabled = true
+bus/0/effect/2/effect = SubResource("AudioEffectLowPassFilter_iunu1")
+bus/0/effect/2/enabled = true
+bus/0/effect/3/effect = SubResource("AudioEffectHardLimiter_10usl")
+bus/0/effect/3/enabled = true
+bus/0/effect/4/effect = SubResource("AudioEffectLowPassFilter_10usl")
+bus/0/effect/4/enabled = true
+bus/0/effect/5/effect = SubResource("AudioEffectHardLimiter_eh577")
+bus/0/effect/5/enabled = true
+bus/1/name = &"Musica"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 5.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectCompressor_63isl")
+bus/1/effect/0/enabled = true
+bus/2/name = &"Canzone"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = -2.0
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectLowPassFilter_lwj0s")
+bus/2/effect/0/enabled = true
+bus/2/effect/1/effect = SubResource("AudioEffectHighPassFilter_lf43j")
+bus/2/effect/1/enabled = true
+bus/3/name = &"Effetti"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("AudioEffectDelay_tkika")
+bus/3/effect/0/enabled = true

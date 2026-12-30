@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/oro_piatto.tres" id="1_ulrfk"]
+[ext_resource type="Material" path="res://materiali/lilla.tres" id="2_mhker"]
+[ext_resource type="Material" path="res://materiali/bolla.tres" id="3_1fj4k"]
+[ext_resource type="Material" path="res://materiali/lilla_piatto.tres" id="4_l3ce3"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_e7qpf"]
+radius = 0.22
+height = 0.44
+radial_segments = 16
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_red6c"]
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_bux7e"]
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_jcn4m"]
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_731ml"]
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_kk238"]
+radius = 1.0
+height = 2.0
+radial_segments = 16
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_kwdwn"]
+radius = 1.25
+height = 2.5
+radial_segments = 20
+rings = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_q8qg3"]
+inner_radius = 1.25
+outer_radius = 1.39
+rings = 40
+ring_segments = 8
+
+[node name="Jacaranda" type="Node3D" unique_id=63348222]
+
+[node name="Forma" type="Node3D" parent="." unique_id=2049751841]
+
+[node name="Centro" type="MeshInstance3D" parent="Forma" unique_id=880598279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+material_override = ExtResource("1_ulrfk")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_e7qpf")
+
+[node name="Petalo1" type="MeshInstance3D" parent="Forma" unique_id=682706125]
+transform = Transform3D(0.32, 0, 0, 0, 0.48, 0, 0, 0, 0.16, 0, 0.5, 0)
+material_override = ExtResource("2_mhker")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_red6c")
+
+[node name="Petalo2" type="MeshInstance3D" parent="Forma" unique_id=1232604381]
+transform = Transform3D(0.09888543, 0.45650712, 0, -0.3043381, 0.14832814, 0, 0, 0, 0.16, 0.47552827, 0.1545085, 0)
+material_override = ExtResource("2_mhker")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_bux7e")
+
+[node name="Petalo3" type="MeshInstance3D" parent="Forma" unique_id=2004614095]
+transform = Transform3D(-0.25888544, 0.2821369, 0, -0.18809125, -0.3883282, 0, 0, 0, 0.16, 0.29389262, -0.4045085, 0)
+material_override = ExtResource("2_mhker")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_jcn4m")
+
+[node name="Petalo4" type="MeshInstance3D" parent="Forma" unique_id=2004507248]
+transform = Transform3D(-0.2588854, -0.28213698, 0, 0.18809131, -0.38832814, 0, 0, 0, 0.16, -0.29389262, -0.4045085, 0)
+material_override = ExtResource("2_mhker")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_731ml")
+
+[node name="Petalo5" type="MeshInstance3D" parent="Forma" unique_id=432829347]
+transform = Transform3D(0.09888548, -0.4565071, 0, 0.30433807, 0.14832821, 0, 0, 0, 0.16, -0.47552827, 0.1545085, 0)
+material_override = ExtResource("2_mhker")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_kk238")
+
+[node name="Bolla" type="MeshInstance3D" parent="." unique_id=1004809640]
+material_override = ExtResource("3_1fj4k")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_kwdwn")
+
+[node name="Alone" type="MeshInstance3D" parent="." unique_id=181600725]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("4_l3ce3")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_q8qg3")

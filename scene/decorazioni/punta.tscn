@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/ottone.tres" id="1_o7tfk"]
+[ext_resource type="ArrayMesh" path="res://modelli/punta.res" id="2_lg385"]
+
+[node name="Punta" type="Node3D" unique_id=217754492]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=1766396997]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+material_override = ExtResource("1_o7tfk")
+cast_shadow = 0
+mesh = ExtResource("2_lg385")

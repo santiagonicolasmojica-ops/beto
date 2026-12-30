@@ -1,0 +1,22 @@
+# Godot
+.godot/
+.import/
+export_credentials.cfg
+*.translation
+/android/
+
+# File esportati
+/build/
+*.apk
+*.aab
+*.ipa
+
+# Le canzoni dei giocatori non vanno mai nel repository
+/canzoni/
+*.mp3
+*.m4a
+*.flac
+
+# Sistema
+.DS_Store
+Thumbs.db

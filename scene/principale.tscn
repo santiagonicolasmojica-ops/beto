@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/gioco.gd" id="1_a7lpn"]
+[ext_resource type="Script" path="res://script/mondo.gd" id="2_pf0ke"]
+[ext_resource type="Material" path="res://materiali/tunnel.tres" id="3_j4q15"]
+[ext_resource type="ArrayMesh" path="res://modelli/tubo.res" id="4_pmble"]
+[ext_resource type="Material" path="res://materiali/cielo.tres" id="5_1soad"]
+[ext_resource type="Material" path="res://materiali/stelle.tres" id="6_0eqmr"]
+[ext_resource type="ArrayMesh" path="res://modelli/stelle.res" id="7_y5bwp"]
+[ext_resource type="PackedScene" path="res://scene/nave.tscn" id="8_v2erc"]
+[ext_resource type="Material" path="res://materiali/cupola.tres" id="9_h0iyg"]
+[ext_resource type="Material" path="res://materiali/crema_piatta.tres" id="10_oojsa"]
+[ext_resource type="ArrayMesh" path="res://modelli/anello.res" id="11_eokbc"]
+[ext_resource type="Script" path="res://script/musica.gd" id="12_6qf4a"]
+[ext_resource type="Script" path="res://script/canzone.gd" id="13_yd3ax"]
+[ext_resource type="PackedScene" path="res://scene/interfaccia.tscn" id="14_6vv0a"]
+
+[sub_resource type="Environment" id="Environment_mg755"]
+background_mode = 1
+background_color = Color(0.105882354, 0.078431375, 0.1254902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.84705883, 0.76862746, 0.8156863, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u70kr"]
+top_radius = 13.0
+bottom_radius = 13.0
+height = 0.1
+radial_segments = 48
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_xuykv"]
+radius = 1.55
+height = 3.1
+radial_segments = 20
+rings = 12
+
+[node name="Principale" type="Node" unique_id=483745809]
+script = ExtResource("1_a7lpn")
+
+[node name="Mondo" type="Node3D" parent="." unique_id=1597321363]
+script = ExtResource("2_pf0ke")
+
+[node name="Camera" type="Camera3D" parent="Mondo" unique_id=999539549]
+fov = 88.0
+near = 0.1
+far = 220.0
+
+[node name="Ambiente" type="WorldEnvironment" parent="Mondo" unique_id=552737027]
+environment = SubResource("Environment_mg755")
+
+[node name="Luce" type="DirectionalLight3D" parent="Mondo" unique_id=553704780]
+transform = Transform3D(0.9689124, -0.1293149, 0.21091795, 0, 0.8525245, 0.52268726, -0.24740396, -0.5064382, 0.8260216, 0, 0, 0)
+light_color = Color(1, 0.9529412, 0.8627451, 1)
+light_energy = 0.75
+
+[node name="Tubo" type="MeshInstance3D" parent="Mondo" unique_id=2114167025]
+material_override = ExtResource("3_j4q15")
+cast_shadow = 0
+mesh = ExtResource("4_pmble")
+
+[node name="Fondo" type="MeshInstance3D" parent="Mondo" unique_id=210461919]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -139.5)
+material_override = ExtResource("5_1soad")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_u70kr")
+
+[node name="Stelle" type="MeshInstance3D" parent="Mondo" unique_id=566750261]
+material_override = ExtResource("6_0eqmr")
+cast_shadow = 0
+custom_aabb = AABB(-15, -15, -150, 30, 30, 320)
+mesh = ExtResource("7_y5bwp")
+
+[node name="Nave" parent="Mondo" unique_id=459739146 instance=ExtResource("8_v2erc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.2, -12)
+
+[node name="Cupola" type="MeshInstance3D" parent="Mondo" unique_id=424375020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.2, -12)
+material_override = ExtResource("9_h0iyg")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_xuykv")
+
+[node name="Battito" type="MeshInstance3D" parent="Mondo" unique_id=1901056519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.2, -12)
+material_override = ExtResource("10_oojsa")
+cast_shadow = 0
+mesh = ExtResource("11_eokbc")
+
+[node name="Oggetti" type="Node3D" parent="Mondo" unique_id=1071562334]
+
+[node name="Decorazioni" type="Node3D" parent="Mondo" unique_id=1207239945]
+
+[node name="Scintille" type="Node3D" parent="Mondo" unique_id=1676683181]
+
+[node name="Musica" type="Node" parent="." unique_id=322567915]
+script = ExtResource("12_6qf4a")
+
+[node name="Canzone" type="Node" parent="." unique_id=268571225]
+script = ExtResource("13_yd3ax")
+
+[node name="UI" parent="." unique_id=1631169332 instance=ExtResource("14_6vv0a")]

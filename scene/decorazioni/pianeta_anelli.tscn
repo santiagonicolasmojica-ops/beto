@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/pianeta.tres" id="1_prtw3"]
+[ext_resource type="Material" path="res://materiali/anelli.tres" id="2_nwedv"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gehey"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 14
+
+[sub_resource type="TorusMesh" id="TorusMesh_myjbe"]
+inner_radius = 1.25
+outer_radius = 1.85
+rings = 36
+ring_segments = 8
+
+[node name="PianetaAnelli" type="Node3D" unique_id=230225141]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=539304136]
+material_override = ExtResource("1_prtw3")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_gehey")
+
+[node name="Anelli" type="MeshInstance3D" parent="." unique_id=714312533]
+transform = Transform3D(0.9800666, -0.02384032, 0, 0.18662454, 0.11047773, -0.3428978, 0.06812327, 0.04032752, 0.9393727, 0, 0, 0)
+material_override = ExtResource("2_nwedv")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_myjbe")

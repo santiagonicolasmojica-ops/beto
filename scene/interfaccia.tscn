@@ -1,0 +1,455 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/interfaccia.gd" id="1_je7cd"]
+[ext_resource type="Theme" path="res://font/tema.tres" id="2_k0lvr"]
+[ext_resource type="Script" path="res://script/quadro.gd" id="3_b3afm"]
+
+[node name="UI" type="CanvasLayer" unique_id=1631169332]
+script = ExtResource("1_je7cd")
+
+[node name="Quadro" type="Control" parent="." unique_id=1059713700]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_k0lvr")
+script = ExtResource("3_b3afm")
+
+[node name="TastoPausa" type="Button" parent="." unique_id=1582464234]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 58.0
+focus_mode = 0
+theme = ExtResource("2_k0lvr")
+text = "II"
+
+[node name="Menu" type="MarginContainer" parent="." unique_id=591381645]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_k0lvr")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TitoloGioco" type="Label" parent="Menu" unique_id=662134312]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"TitoloGrande"
+text = "Radio
+Cometa"
+
+[node name="Carta" type="PanelContainer" parent="Menu" unique_id=1424232275]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Colonna" type="VBoxContainer" parent="Menu/Carta" unique_id=1451190527]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Storia" type="Label" parent="Menu/Carta/Colonna" unique_id=158829025]
+layout_mode = 2
+text = "Rita ha perso la strada di casa. Le resta una radio, e qualche suono da ritrovare."
+autowrap_mode = 3
+
+[node name="Come1" type="Label" parent="Menu/Carta/Colonna" unique_id=822622202]
+layout_mode = 2
+theme_type_variation = &"Forte"
+text = "Trascina a destra o a sinistra per girare nel tubo."
+autowrap_mode = 3
+
+[node name="Come2" type="Label" parent="Menu/Carta/Colonna" unique_id=1520910179]
+layout_mode = 2
+theme_type_variation = &"Forte"
+text = "Raccogli note e suoni: senza, il segnale si spegne."
+autowrap_mode = 3
+
+[node name="Come3" type="Label" parent="Menu/Carta/Colonna" unique_id=2060115492]
+layout_mode = 2
+theme_type_variation = &"Forte"
+text = "Tocca per lanciare l'onda. A tempo è più forte."
+autowrap_mode = 3
+
+[node name="Gioca" type="Button" parent="Menu/Carta/Colonna" unique_id=636139309]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Principale"
+text = "Accendi la radio"
+
+[node name="ConCanzone" type="Label" parent="Menu/Carta/Colonna" unique_id=1607753211]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Forte"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ApriCanzone" type="Button" parent="Menu/Carta/Colonna" unique_id=1854569242]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Piatto"
+text = "Usa la tua canzone"
+
+[node name="Riga" type="HBoxContainer" parent="Menu/Carta/Colonna" unique_id=1414728052]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ApriOggetti" type="Button" parent="Menu/Carta/Colonna/Riga" unique_id=1635380270]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Piatto"
+text = "Gli oggetti"
+
+[node name="ApriFasi" type="Button" parent="Menu/Carta/Colonna/Riga" unique_id=1732958767]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Piatto"
+text = "Prova una fase"
+
+[node name="Record" type="Label" parent="Menu/Carta/Colonna" unique_id=1610341111]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Piccolo"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Oggetti" type="MarginContainer" parent="." unique_id=504539586]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_k0lvr")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Carta" type="PanelContainer" parent="Oggetti" unique_id=1814451977]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Colonna" type="VBoxContainer" parent="Oggetti/Carta" unique_id=832352030]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titolo" type="Label" parent="Oggetti/Carta/Colonna" unique_id=1089133063]
+layout_mode = 2
+theme_type_variation = &"Titolo"
+text = "Gli oggetti"
+autowrap_mode = 3
+
+[node name="Testo" type="Label" parent="Oggetti/Carta/Colonna" unique_id=529756947]
+layout_mode = 2
+text = "Escono dal centro in una bolla lilla. Ognuno ha un effetto e il suo suono."
+autowrap_mode = 3
+
+[node name="ListaOggetti" type="VBoxContainer" parent="Oggetti/Carta/Colonna" unique_id=101930126]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChiudiOggetti" type="Button" parent="Oggetti/Carta/Colonna" unique_id=229164508]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Principale"
+text = "Ho capito"
+
+[node name="Fasi" type="MarginContainer" parent="." unique_id=483940874]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_k0lvr")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Carta" type="PanelContainer" parent="Fasi" unique_id=1885085142]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Colonna" type="VBoxContainer" parent="Fasi/Carta" unique_id=314753178]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titolo" type="Label" parent="Fasi/Carta/Colonna" unique_id=2098784092]
+layout_mode = 2
+theme_type_variation = &"Titolo"
+text = "Prova una fase"
+autowrap_mode = 3
+
+[node name="Testo" type="Label" parent="Fasi/Carta/Colonna" unique_id=1301877405]
+layout_mode = 2
+text = "Per ascoltarla e giocarla da sola. Il record non cambia."
+autowrap_mode = 3
+
+[node name="ListaFasi" type="VBoxContainer" parent="Fasi/Carta/Colonna" unique_id=207874374]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChiudiFasi" type="Button" parent="Fasi/Carta/Colonna" unique_id=2116335068]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Piatto"
+text = "Torna all'inizio"
+
+[node name="LaTuaCanzone" type="MarginContainer" parent="." unique_id=410545603]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_k0lvr")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Carta" type="PanelContainer" parent="LaTuaCanzone" unique_id=1241243247]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Scorri" type="ScrollContainer" parent="LaTuaCanzone/Carta" unique_id=400529247]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Colonna" type="VBoxContainer" parent="LaTuaCanzone/Carta/Scorri" unique_id=182415614]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Titolo" type="Label" parent="LaTuaCanzone/Carta/Scorri/Colonna" unique_id=589881237]
+layout_mode = 2
+theme_type_variation = &"Titolo"
+text = "La tua canzone"
+autowrap_mode = 3
+
+[node name="Testo" type="Label" parent="LaTuaCanzone/Carta/Scorri/Colonna" unique_id=271031916]
+layout_mode = 2
+text = "Scegli un file MP3, OGG o WAV che hai già. Resta su questo dispositivo: non viene caricato da nessuna parte."
+autowrap_mode = 3
+
+[node name="ScegliFile" type="Button" parent="LaTuaCanzone/Carta/Scorri/Colonna" unique_id=793885726]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Scegli il file"
+clip_text = true
+
+[node name="Messaggio" type="Label" parent="LaTuaCanzone/Carta/Scorri/Colonna" unique_id=1291603982]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Forte"
+autowrap_mode = 3
+
+[node name="GiocaCanzone" type="Button" parent="LaTuaCanzone/Carta/Scorri/Colonna" unique_id=1489784443]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Principale"
+text = "Gioca con la canzone"
+
+[node name="ModificaCanzone" type="VBoxContainer" parent="LaTuaCanzone/Carta/Scorri/Colonna" unique_id=837542075]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Spiega" type="Label" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=1081293353]
+layout_mode = 2
+text = "Il tubo cambia nei punti qui sotto. Per ora sono una stima: ascolta e tocca Cambio qui quando la canzone cambia."
+autowrap_mode = 3
+
+[node name="Riga" type="HBoxContainer" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=1560967963]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Ascolta" type="Button" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone/Riga" unique_id=858345892]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ascolta"
+
+[node name="Cambio" type="Button" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone/Riga" unique_id=1198520371]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cambio qui"
+
+[node name="Posizione" type="Label" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=396000603]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Forte"
+text = "0:00"
+autowrap_mode = 3
+
+[node name="ListaCambi" type="VBoxContainer" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=69998141]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Battito" type="OptionButton" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=753671978]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Battito automatico"
+popup/item_0/id = 0
+popup/item_1/text = "Battito dimezzato"
+popup/item_1/id = 1
+popup/item_2/text = "Battito raddoppiato"
+popup/item_2/id = 2
+
+[node name="Riga2" type="HBoxContainer" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone" unique_id=1298197079]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CancellaCambi" type="Button" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone/Riga2" unique_id=194443716]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Piatto"
+text = "Cancella i cambi"
+
+[node name="TogliCanzone" type="Button" parent="LaTuaCanzone/Carta/Scorri/Colonna/ModificaCanzone/Riga2" unique_id=1170902101]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Piatto"
+text = "Togli la canzone"
+
+[node name="ChiudiCanzone" type="Button" parent="LaTuaCanzone/Carta/Scorri/Colonna" unique_id=1106658320]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Piatto"
+text = "Torna all'inizio"
+
+[node name="Pausa" type="MarginContainer" parent="." unique_id=1462540214]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_k0lvr")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Carta" type="PanelContainer" parent="Pausa" unique_id=2087231807]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Colonna" type="VBoxContainer" parent="Pausa/Carta" unique_id=1154305216]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titolo" type="Label" parent="Pausa/Carta/Colonna" unique_id=149159433]
+layout_mode = 2
+theme_type_variation = &"Titolo"
+text = "In pausa"
+autowrap_mode = 3
+
+[node name="Riprendi" type="Button" parent="Pausa/Carta/Colonna" unique_id=1191395072]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Principale"
+text = "Riprendi"
+
+[node name="EsciPausa" type="Button" parent="Pausa/Carta/Colonna" unique_id=1677472353]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Piatto"
+text = "Torna all'inizio"
+
+[node name="Fine" type="MarginContainer" parent="." unique_id=1138542802]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_k0lvr")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Carta" type="PanelContainer" parent="Fine" unique_id=98780507]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Colonna" type="VBoxContainer" parent="Fine/Carta" unique_id=146162902]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitoloFine" type="Label" parent="Fine/Carta/Colonna" unique_id=2077416017]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titolo"
+autowrap_mode = 3
+
+[node name="PuntiFine" type="Label" parent="Fine/Carta/Colonna" unique_id=2104441223]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Punteggio"
+text = "0"
+autowrap_mode = 3
+
+[node name="TestoFine" type="Label" parent="Fine/Carta/Colonna" unique_id=1657898096]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ListaFine" type="VBoxContainer" parent="Fine/Carta/Colonna" unique_id=1337973859]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Riprova" type="Button" parent="Fine/Carta/Colonna" unique_id=604214481]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Principale"
+text = "Gioca ancora"
+
+[node name="EsciFine" type="Button" parent="Fine/Carta/Colonna" unique_id=389705515]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"Piatto"
+text = "Torna all'inizio"
+
+[node name="Ascolto" type="AudioStreamPlayer" parent="." unique_id=672663805]
+
+[node name="SceltaFile" type="FileDialog" parent="." unique_id=1334642219]
+title = "Scegli la canzone"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3,*.ogg,*.wav;Audio;audio/mpeg,audio/ogg,audio/x-wav,audio/wav")
+use_native_dialog = true

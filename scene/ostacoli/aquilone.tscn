@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiali/aquilone.tres" id="1_7f3qc"]
+[ext_resource type="ArrayMesh" path="res://modelli/rombo.res" id="2_nlxvb"]
+[ext_resource type="Material" path="res://materiali/bordo.tres" id="3_v1nrp"]
+[ext_resource type="Material" path="res://materiali/oro_piatto.tres" id="4_2ts5h"]
+[ext_resource type="Material" path="res://materiali/crema_piatta.tres" id="5_ap7i0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_egf1e"]
+size = Vector3(0.3, 0.14, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wnpy0"]
+size = Vector3(0.3, 0.14, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jn6y3"]
+size = Vector3(0.3, 0.14, 0.05)
+
+[node name="Aquilone" type="Node3D" unique_id=1587214149]
+
+[node name="Forma" type="MeshInstance3D" parent="." unique_id=691333405]
+material_override = ExtResource("1_7f3qc")
+cast_shadow = 0
+mesh = ExtResource("2_nlxvb")
+
+[node name="Bordo" type="MeshInstance3D" parent="." unique_id=767253236]
+transform = Transform3D(1.14, 0, 0, 0, 1.14, 0, 0, 0, 1.14, 0, 0, 0)
+material_override = ExtResource("3_v1nrp")
+cast_shadow = 0
+mesh = ExtResource("2_nlxvb")
+
+[node name="Coda1" type="MeshInstance3D" parent="." unique_id=1335097039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 0)
+material_override = ExtResource("4_2ts5h")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_egf1e")
+
+[node name="Coda2" type="MeshInstance3D" parent="." unique_id=1209986239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13639462, -1.9, 0)
+material_override = ExtResource("5_ap7i0")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wnpy0")
+
+[node name="Coda3" type="MeshInstance3D" parent="." unique_id=374196836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11352038, -2.25, 0)
+material_override = ExtResource("4_2ts5h")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_jn6y3")
